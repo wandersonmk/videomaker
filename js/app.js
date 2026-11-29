@@ -1,5 +1,5 @@
 /* =========================================================
-   VideoMaker · base da página: WhatsApp, menu e orçamento
+   WS Films · base da página: WhatsApp, menu e orçamento
    ========================================================= */
 (() => {
   'use strict';

@@ -4322,6 +4322,48 @@ h2 {
   }
 }
 
+/* ---------- Logo WS Films ---------- */
+.marca picture {
+  display: block;
+}
+
+.marca__logo {
+  display: block;
+  width: auto;
+  height: 54px;
+  transition: filter 0.3s;
+}
+
+.marca:hover .marca__logo {
+  filter: drop-shadow(0 0 14px rgba(255, 59, 59, 0.35));
+}
+
+.rodape .marca__logo {
+  height: 64px;
+}
+
+.conversa__avatar {
+  overflow: hidden;
+  background: #09090c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.conversa__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .marca__logo {
+    height: 40px;
+  }
+
+  .rodape .marca__logo {
+    height: 56px;
+  }
+}
+
 /* ---------- Voltar ao topo ---------- */
 .topo-voltar {
   position: fixed;

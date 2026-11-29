@@ -1,5 +1,5 @@
 /* =========================================================
-   VideoMaker · interações
+   WS Films · interações
    1. Visor de câmera no topo   5. Linha do tempo (com música)
    2. Voo de drone              6. Claquete
    3. Antes e depois da cor     7. Reflexo dos cards
