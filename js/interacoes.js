@@ -1,5 +1,5 @@
 /* =========================================================
-   WS Films · interações
+   WSS Filmes · interações
    1. Visor de câmera no topo   5. Linha do tempo (com música)
    2. Voo de drone              6. Claquete
    3. Antes e depois da cor     7. Reflexo dos cards
@@ -268,6 +268,7 @@
     const cenas = [...hero.querySelectorAll('.hero__cena')];
     const botoes = [...hero.querySelectorAll('[data-ir-cena]')];
     const rotulo = hero.querySelector('[data-cena-rotulo]');
+    const nomeCena = hero.querySelector('[data-cena-nome]');
     const botaoPausa = hero.querySelector('[data-pausar-cenas]');
     const relogio = hero.querySelector('[data-timecode]');
     const visor = hero.querySelector('.visor');
@@ -292,6 +293,7 @@
       });
       atual = indice;
       rotulo.textContent = `CENA ${doisDigitos(indice + 1)} · ${botoes[indice].dataset.nome.toUpperCase()}`;
+      if (nomeCena) nomeCena.textContent = botoes[indice].dataset.nome;
     };
 
     botoes.forEach((botao, i) => botao.addEventListener('click', () => irPara(i)));

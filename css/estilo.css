@@ -4322,7 +4322,7 @@ h2 {
   }
 }
 
-/* ---------- Logo WS Films ---------- */
+/* ---------- Logo WSS Filmes ---------- */
 .marca picture {
   display: block;
 }
@@ -4977,5 +4977,1193 @@ h2 {
 
   .grao {
     display: none;
+  }
+}
+
+/* =========================================================
+   Ritmo e alturas: seções sem sobras
+   ========================================================= */
+.secao {
+  padding: clamp(64px, 7vw, 104px) 0;
+}
+
+.servicos {
+  padding-top: clamp(72px, 7.4vw, 112px);
+}
+
+.final {
+  padding: clamp(84px, 9vw, 130px) 0;
+}
+
+.rodape {
+  padding: 56px 0 100px;
+}
+
+.comparar {
+  max-width: 980px;
+}
+
+.recursos {
+  margin-top: 40px;
+}
+
+.ilha {
+  max-width: 1000px;
+}
+
+/* =========================================================
+   Montagem: a foto se forma peça por peça
+   ========================================================= */
+.mosaico {
+  position: relative;
+  padding: clamp(64px, 7vw, 104px) 0;
+  background: var(--preto);
+}
+
+.mosaico__palco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 28px);
+  width: min(100% - 32px, 1180px);
+  margin-inline: auto;
+}
+
+.mosaico__cabeca {
+  position: relative;
+  z-index: 3;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.mosaico__cabeca .sobretitulo {
+  margin-bottom: 12px;
+}
+
+.mosaico__cabeca h2 {
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+}
+
+.mosaico__cabeca > p:not(.sobretitulo) {
+  margin: 12px auto 0;
+  color: var(--suave);
+  font-size: 1.04rem;
+}
+
+.mosaico__quadro {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1120px);
+  aspect-ratio: 16 / 9;
+}
+
+.mosaico__foto {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra), 0 0 0 1px var(--linha);
+}
+
+.mosaico__pecas {
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.mosaico__peca {
+  position: absolute;
+  background-color: var(--painel);
+  background-image: var(--foto, none);
+  background-repeat: no-repeat;
+  border-radius: calc((1 - var(--junta, 1)) * 10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, calc((1 - var(--junta, 1)) * 0.16));
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.mosaico__peca--te { border-top-left-radius: var(--raio-g); }
+.mosaico__peca--td { border-top-right-radius: var(--raio-g); }
+.mosaico__peca--be { border-bottom-left-radius: var(--raio-g); }
+.mosaico__peca--bd { border-bottom-right-radius: var(--raio-g); }
+
+.mosaico__hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: #fff;
+  font: 600 0.72rem/1 var(--fonte-mono);
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.mosaico__hud .cantos {
+  inset: 18px;
+  --c: rgba(255, 255, 255, 0.8);
+}
+
+.mosaico__rec,
+.mosaico__take {
+  position: absolute;
+  top: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mosaico__rec {
+  left: 36px;
+}
+
+.mosaico__take {
+  right: 36px;
+}
+
+.mosaico__rec i,
+.camera-mao__rec i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rec);
+  box-shadow: 0 0 10px var(--rec);
+  animation: piscar 1s steps(1) infinite;
+}
+
+.mosaico__barra {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 1120px);
+  color: var(--suave);
+  font: 600 0.72rem/1 var(--fonte-mono);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.mosaico__barra b {
+  color: #fff;
+  font-weight: 700;
+}
+
+.mosaico__linha {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mosaico__linha i {
+  display: block;
+  height: 100%;
+  background: var(--rec);
+  box-shadow: 0 0 12px var(--rec);
+  transform: scaleX(var(--rp, 1));
+  transform-origin: left;
+}
+
+html:not(.rolagem) .mosaico__pecas,
+html:not(.rolagem) .mosaico__barra,
+html:not(.rolagem) .mosaico__dica {
+  display: none;
+}
+
+.rolagem .mosaico {
+  height: 250vh;
+  padding: 0;
+}
+
+.rolagem .mosaico__palco,
+.rolagem .gravacao__palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.rolagem .mosaico__palco {
+  justify-content: center;
+  width: 100%;
+  padding: calc(var(--topo-altura) + 8px) 16px 22px;
+}
+
+.rolagem .mosaico__quadro,
+.rolagem .mosaico__barra {
+  width: min(1120px, 100%, calc((100vh - var(--topo-altura) - 260px) * 16 / 9));
+  width: min(1120px, 100%, calc((100svh - var(--topo-altura) - 260px) * 16 / 9));
+}
+
+.rolagem .mosaico__cabeca {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.rolagem .mosaico__foto {
+  opacity: calc((var(--junta, 1) - 0.55) * 2.3);
+}
+
+.rolagem .mosaico__hud {
+  opacity: calc((var(--junta, 1) - 0.6) * 2.5);
+}
+
+/* =========================================================
+   Gravação: a câmera de mão filma as cenas conforme a página rola
+   ========================================================= */
+.gravacao__palco {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--topo-altura) + 12px) 0 18px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+.gravacao__cenas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.gravacao__cena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease;
+  will-change: transform, opacity;
+}
+
+.gravacao__cena.ativa {
+  opacity: 1;
+}
+
+.gravacao__veu {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(9, 9, 12, 0.95) 0%, rgba(9, 9, 12, 0.88) 38%, rgba(9, 9, 12, 0.48) 66%, rgba(9, 9, 12, 0.58) 100%),
+    linear-gradient(180deg, rgba(9, 9, 12, 0.85) 0%, rgba(9, 9, 12, 0) 22%, rgba(9, 9, 12, 0.15) 70%, rgba(9, 9, 12, 0.92) 100%);
+}
+
+.gravacao__grade {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+  min-height: 0;
+}
+
+.gravacao__texto .sobretitulo {
+  margin-bottom: 12px;
+}
+
+.gravacao__texto h2 {
+  font-size: clamp(1.6rem, min(2.5vw, 4.8vh), 2.7rem);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+
+.gravacao__texto h2 em {
+  display: block;
+  margin-top: 4px;
+}
+
+/* O serviço que está sendo gravado, em destaque */
+.servico-atual {
+  max-width: 32rem;
+  margin-top: clamp(18px, 3.4vh, 34px);
+  padding-left: 18px;
+  border-left: 2px solid var(--rec);
+  transition: opacity 0.22s ease, translate 0.22s ease;
+}
+
+.servico-atual.trocando {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+.servico-atual__take {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--apagado);
+  font: 600 0.72rem/1 var(--fonte-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.servico-atual__take b {
+  color: var(--rec);
+  font-weight: 700;
+}
+
+.servico-atual__take i {
+  width: 18px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.servico-atual h3 {
+  margin-top: 10px;
+  font-size: clamp(1.3rem, min(1.9vw, 3.6vh), 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+.servico-atual p:last-child {
+  margin-top: 8px;
+  color: rgba(246, 243, 238, 0.8);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.gravacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: clamp(16px, 3vh, 28px);
+}
+
+.gravacao__outro {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+
+.gravacao__outro button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 0.92rem/1 var(--fonte-texto);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 59, 59, 0.7);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.gravacao__outro button .ico {
+  width: 15px;
+  height: 15px;
+}
+
+/* Linha do tempo com os serviços, embaixo da cena: o que está sendo gravado fica selecionado */
+.gravacao__linha {
+  flex: none;
+  margin-top: 14px;
+}
+
+/* No computador, a linha do tempo começa alinhada com o texto e para antes dos botões flutuantes */
+@media (min-width: 861px) {
+  .rolagem .takes {
+    margin-right: max(0px, calc(104px - (100vw - 100%) / 2));
+  }
+}
+
+.takes {
+  display: grid;
+  grid-template-columns: repeat(var(--takes, 7), minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.takes li {
+  position: relative;
+  min-width: 0;
+}
+
+.takes__texto {
+  display: none;
+}
+
+.takes__nome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 46px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  color: rgba(246, 243, 238, 0.72);
+  font: 700 0.86rem/1 var(--fonte-texto);
+  text-align: center;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.takes__nome span {
+  display: none;
+  color: var(--apagado);
+  font: 600 0.72rem/1 var(--fonte-mono);
+}
+
+.takes__nome b {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Barrinha de progresso do take, no pé de cada botão */
+.takes__nome::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--rec);
+  transform: scaleX(var(--f, 0));
+  transform-origin: left;
+}
+
+.takes__nome:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.takes__nome:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.takes li.ativo .takes__nome {
+  background: linear-gradient(100deg, var(--rec) 0%, #e8222e 100%);
+  box-shadow: 0 12px 30px -14px rgba(255, 59, 59, 0.95);
+  color: #fff;
+}
+
+/* A bolinha de "gravando" piscando antes do nome do serviço atual */
+.takes li.ativo .takes__nome::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  animation: piscar 1s steps(1) infinite;
+}
+
+.takes li.ativo .takes__nome::after {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Sem os efeitos (menos movimento): a lista mostra todos os serviços com o texto */
+html:not(.rolagem) .servico-atual {
+  display: none;
+}
+
+html:not(.rolagem) .takes {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+html:not(.rolagem) .takes__texto {
+  display: block;
+  margin-top: 8px;
+  color: rgba(246, 243, 238, 0.8);
+  font-size: 0.9rem;
+}
+
+/* A câmera de mão, vista por trás: cabeça com gimbal, tela deitada e o cabo */
+.camera-mao {
+  --alt: min(calc(100vh - 200px), 580px);
+  --alt: min(calc(100svh - 200px), 580px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  width: calc(var(--alt) * 0.78);
+  height: var(--alt);
+  filter: drop-shadow(0 50px 60px rgba(0, 0, 0, 0.65));
+  will-change: transform;
+}
+
+.camera-mao__cabeca {
+  position: relative;
+  z-index: 1;
+  width: 30%;
+  aspect-ratio: 1.12;
+  margin-bottom: -5%;
+  border-radius: 36% 36% 24% 24%;
+  background: radial-gradient(circle at 50% 30%, #44444f, #1a1a21 62%, #101015);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.07), inset 0 -10px 18px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 100%;
+}
+
+.camera-mao__cabeca i {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2c2c35, #0b0b0f 70%);
+  box-shadow: 0 0 0 3px #22222a, inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  translate: -50% -50%;
+}
+
+.camera-mao__tela {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 7px;
+  border-radius: 16px;
+  background: #0b0b0f;
+  box-shadow: 0 0 0 2px #2a2a33, 0 24px 40px -14px rgba(0, 0, 0, 0.9);
+}
+
+.camera-mao__imagens,
+.camera-mao__hud {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.camera-mao__imagens {
+  background: #000;
+}
+
+.camera-mao__imagens img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+
+.camera-mao__imagens img.ativa {
+  opacity: 1;
+}
+
+.camera-mao__hud {
+  color: #fff;
+  font: 600 clamp(0.58rem, 1.05vh, 0.72rem)/1 var(--fonte-mono);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+.camera-mao__hud .cantos {
+  inset: 9px;
+  --t: 14px;
+  --c: rgba(255, 255, 255, 0.75);
+}
+
+.camera-mao__rec,
+.camera-mao__tc,
+.camera-mao__take,
+.camera-mao__formato {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.camera-mao__rec {
+  top: 16px;
+  left: 18px;
+  font-weight: 700;
+}
+
+.camera-mao__tc {
+  top: 16px;
+  right: 18px;
+}
+
+.camera-mao__take {
+  bottom: 16px;
+  left: 18px;
+}
+
+.camera-mao__formato {
+  right: 18px;
+  bottom: 16px;
+}
+
+
+.camera-mao__corpo {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 12%;
+  width: 34%;
+  margin-top: -3%;
+  padding-top: 16%;
+  border-radius: 26px 26px 0 0;
+  background: linear-gradient(90deg, #17171d 0%, #2d2d37 42%, #23232b 60%, #141419 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.06);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.camera-mao__botao {
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #30303a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.camera-mao__botao--rec {
+  width: 30%;
+  background: radial-gradient(circle at 40% 35%, #ff6b6b, var(--rec) 60%, #b51520);
+  box-shadow: 0 0 14px rgba(255, 59, 59, 0.55);
+}
+
+.bastidores .pilares {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1180px;
+  margin: 44px auto 0;
+}
+
+/* Quanto a página precisa rolar para cada take (quanto maior, mais longa a filmagem) */
+.rolagem .gravacao {
+  height: calc(100vh + var(--takes, 4) * 72vh);
+}
+
+@media (max-width: 1000px) {
+  .bastidores .pilares {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .gravacao__palco {
+    justify-content: flex-start;
+    gap: 14px;
+    padding-top: calc(var(--topo-altura) + 12px);
+    padding-bottom: 14px;
+  }
+
+  /* No celular: texto, linha do tempo e a câmera embaixo (os botões flutuantes ficam sobre o cabo) */
+  .gravacao__grade {
+    display: contents;
+  }
+
+  .gravacao__texto {
+    order: 1;
+    width: min(100% - 32px, 560px);
+  }
+
+  .gravacao__linha {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .camera-mao {
+    order: 3;
+  }
+
+  .gravacao__texto .sobretitulo {
+    margin-bottom: 8px;
+  }
+
+  .gravacao__texto h2 {
+    font-size: clamp(1.25rem, 0.95rem + 1.8vw, 1.9rem);
+  }
+
+  .gravacao__texto h2 em {
+    display: inline;
+  }
+
+  .servico-atual {
+    margin-top: 14px;
+    padding-left: 14px;
+  }
+
+  .servico-atual h3 {
+    margin-top: 8px;
+    font-size: 1.2rem;
+  }
+
+  .servico-atual p:last-child {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .gravacao__acoes {
+    margin-top: 14px;
+  }
+
+  .gravacao__outro {
+    display: none;
+  }
+
+  .camera-mao {
+    --alt: min(30vh, 320px, 100vw);
+    --alt: min(30svh, 320px, 100vw);
+  }
+
+  /* No celular a linha do tempo mostra só os números; o nome aparece em destaque em cima */
+  .takes {
+    gap: 5px;
+  }
+
+  .takes__nome {
+    justify-content: center;
+    height: 36px;
+    padding: 0;
+  }
+
+  .takes__nome b {
+    display: none;
+  }
+
+  .takes__nome span {
+    display: inline;
+  }
+
+  .takes li.ativo .takes__nome span {
+    color: #fff;
+  }
+
+  .takes li.ativo .takes__nome::before {
+    width: 6px;
+    height: 6px;
+    box-shadow: none;
+  }
+
+  .gravacao__veu {
+    background: linear-gradient(180deg, rgba(9, 9, 12, 0.92) 0%, rgba(9, 9, 12, 0.74) 46%, rgba(9, 9, 12, 0.3) 72%, rgba(9, 9, 12, 0.92) 100%);
+  }
+
+  html:not(.rolagem) .takes__nome b {
+    display: inline;
+  }
+}
+
+@media (max-width: 700px) {
+  .bastidores .pilares {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rolagem .gravacao {
+    height: calc(100vh + var(--takes, 4) * 64vh);
+  }
+
+  .camera-mao__rec,
+  .camera-mao__take {
+    left: 14px;
+  }
+
+  .camera-mao__tc,
+  .camera-mao__formato {
+    right: 14px;
+  }
+
+  .camera-mao__rec,
+  .camera-mao__tc {
+    top: 13px;
+  }
+
+  .camera-mao__take,
+  .camera-mao__formato {
+    bottom: 13px;
+  }
+}
+
+/* =========================================================
+   Topo: a cena se fecha num quadro e o visor se desmonta
+   ========================================================= */
+.rolagem .hero__cenas {
+  clip-path: inset(calc(var(--rp, 0) * 10%) calc(var(--rp, 0) * 7%) round calc(var(--rp, 0) * 44px));
+  translate: 0 calc(var(--rp, 0) * 24vh);
+  scale: calc(1 - var(--rp, 0) * 0.06);
+}
+
+.rolagem .visor__cantos {
+  scale: calc(1 + var(--rp, 0) * 0.3);
+  opacity: calc(1 - var(--rp, 0) * 2.2);
+}
+
+.rolagem .visor__topo {
+  translate: calc(var(--rp, 0) * -16vw) 0;
+  opacity: calc(1 - var(--rp, 0) * 2.4);
+}
+
+.rolagem .visor__dir,
+.rolagem .visor__base {
+  translate: calc(var(--rp, 0) * 16vw) 0;
+  opacity: calc(1 - var(--rp, 0) * 2.4);
+}
+
+.rolagem .visor__cena {
+  translate: 0 calc(var(--rp, 0) * -70px);
+  opacity: calc(1 - var(--rp, 0) * 2.4);
+}
+
+.rolagem .hero__sobre {
+  translate: calc(var(--rp, 0) * -18vw) 0;
+  opacity: calc(1 - var(--rp, 0) * 2.4);
+}
+
+.rolagem .hero h1 {
+  translate: calc(var(--rp, 0) * -9vw) 0;
+  opacity: calc(1 - var(--rp, 0) * 1.7);
+}
+
+.rolagem .hero h1 em {
+  translate: calc(var(--rp, 0) * 26vw) 0;
+}
+
+.rolagem .hero__sub {
+  translate: 0 calc(var(--rp, 0) * 12vh);
+  opacity: calc(1 - var(--rp, 0) * 2.2);
+}
+
+.rolagem .hero .acoes {
+  translate: 0 calc(var(--rp, 0) * 20vh);
+  opacity: calc(1 - var(--rp, 0) * 2.4);
+}
+
+.rolagem .hero__rodape {
+  translate: 0 calc(var(--rp, 0) * 10vh);
+  opacity: calc(1 - var(--rp, 0) * 3);
+}
+
+/* Faixa de serviços: entorta um pouco conforme a velocidade da rolagem */
+.rolagem .faixa {
+  transform: skewX(var(--inclina, 0deg));
+}
+
+/* Chamada final: o fundo anda mais devagar que a página */
+.rolagem .final__fundo {
+  translate: 0 calc(var(--fp, 0) * -7%);
+  scale: 1.16;
+}
+
+/* =========================================================
+   Montar e desmontar: cada bloco entra montando e sai desmontando
+   --mt: quanto está desmontado (0 = no lugar) · --md: -1 chegando por baixo, 1 saindo por cima
+   ========================================================= */
+.rolagem [data-m='subir'] {
+  transform: translate3d(0, calc(var(--md, -1) * var(--mt, 0) * -64px), 0);
+  opacity: calc(1 - var(--mt, 0) * 1.4);
+}
+
+.rolagem [data-m='esquerda'] {
+  transform: translate3d(calc(var(--mt, 0) * -90px), calc(var(--md, -1) * var(--mt, 0) * -24px), 0) rotate(calc(var(--mt, 0) * -3deg));
+  opacity: calc(1 - var(--mt, 0) * 1.4);
+}
+
+.rolagem [data-m='direita'] {
+  transform: translate3d(calc(var(--mt, 0) * 90px), calc(var(--md, -1) * var(--mt, 0) * -40px), 0) rotate(calc(var(--mt, 0) * 3deg));
+  opacity: calc(1 - var(--mt, 0) * 1.3);
+}
+
+.rolagem [data-m='alternar'] {
+  transform: translate3d(calc(var(--mt, 0) * var(--lado, 0) * 110px), calc(var(--md, -1) * var(--mt, 0) * -26px), 0) rotate(calc(var(--mt, 0) * var(--lado, 0) * 2deg));
+  opacity: calc(1 - var(--mt, 0) * 1.4);
+}
+
+.rolagem [data-m='linha'] {
+  clip-path: inset(-0.4em calc(var(--mt, 0) * 100%) -0.4em -0.4em);
+  transform: translate3d(calc(var(--mt, 0) * -30px), 0, 0);
+}
+
+.rolagem [data-m='palavras'] .palavra {
+  --w: clamp(0, calc((var(--mt, 0) - (1 - var(--k, 0)) * 0.45) / 0.55), 1);
+  display: inline-block;
+  transform: translate3d(0, calc(var(--md, -1) * var(--w) * -0.85em), 0) rotate(calc(var(--w) * var(--r, 0) * 1deg)) scale(calc(1 - var(--w) * 0.25));
+  opacity: calc(1 - var(--w) * 1.3);
+}
+
+.rolagem [data-m='painel'] {
+  transform: perspective(1600px) translate3d(0, calc(var(--md, -1) * var(--mt, 0) * -70px), 0) rotateX(calc(var(--md, -1) * var(--mt, 0) * -20deg)) scale(calc(1 - var(--mt, 0) * 0.1));
+  opacity: calc(1 - var(--mt, 0) * 1.25);
+  will-change: transform;
+}
+
+.rolagem [data-m='cartas'] {
+  transform: translate3d(calc(var(--mt, 0) * var(--lado, 0) * 70px), calc(var(--md, -1) * var(--mt, 0) * -100px), 0) rotate(calc(var(--mt, 0) * var(--lado, 0) * 10deg)) scale(calc(1 - var(--mt, 0) * 0.14));
+  opacity: calc(1 - var(--mt, 0) * 1.3);
+}
+
+.rolagem .recursos li,
+.rolagem .pilares li {
+  transition: translate 0.35s var(--ease), box-shadow 0.35s;
+}
+
+/* Fotos que abrem e fecham como o diafragma da câmera */
+.rolagem [data-m='abrir'] {
+  clip-path: inset(calc(var(--mt, 0) * 16%) calc(var(--mt, 0) * 22%) round calc(var(--raio-g) + var(--mt, 0) * 60px));
+}
+
+.rolagem [data-m='abrir'] > img {
+  scale: calc(1 + var(--mt, 0) * 0.4);
+}
+
+.rolagem [data-m='abrir'].aberto {
+  clip-path: none;
+}
+
+/* Claquete: chega de lado e abre a haste */
+.rolagem [data-m='claquete'] {
+  translate: calc(var(--mt, 0) * 120px) calc(var(--md, -1) * var(--mt, 0) * -60px);
+  opacity: calc(1 - var(--mt, 0) * 1.3);
+  transition: rotate 0.35s var(--ease), scale 0.35s var(--ease);
+}
+
+.rolagem [data-m='claquete'] .claquete__haste {
+  rotate: calc(var(--mt, 0) * 22deg);
+}
+
+.rolagem .drone,
+.rolagem .edicao,
+.rolagem .formatos,
+.rolagem .bastidores,
+.rolagem .processo,
+.rolagem .orcamento,
+.rolagem .duvidas,
+.rolagem .rodape {
+  overflow-x: clip;
+}
+
+@media (max-width: 700px) {
+  .mosaico__quadro,
+  .rolagem .mosaico__quadro {
+    aspect-ratio: 1;
+    width: min(100%, calc(100vh - var(--topo-altura) - 230px));
+    width: min(100%, calc(100svh - var(--topo-altura) - 230px));
+  }
+
+  .rolagem .mosaico__barra {
+    width: min(100%, calc(100vh - var(--topo-altura) - 230px));
+    width: min(100%, calc(100svh - var(--topo-altura) - 230px));
+  }
+
+  html:not(.rolagem) .mosaico__quadro {
+    width: 100%;
+  }
+
+  .rolagem .mosaico {
+    height: 220vh;
+  }
+
+  .mosaico__cabeca > p:not(.sobretitulo) {
+    font-size: 0.96rem;
+  }
+
+  .mosaico__rec,
+  .mosaico__take {
+    top: 28px;
+  }
+
+  .mosaico__rec {
+    left: 28px;
+  }
+
+  .mosaico__take {
+    right: 28px;
+  }
+}
+
+@media (max-height: 700px) {
+  .rolagem .mosaico__cabeca > p:not(.sobretitulo) {
+    display: none;
+  }
+}
+
+/* A câmera flutua de leve e a imagem na telinha respira, mesmo com a página parada */
+.rolagem .camera-mao {
+  animation: camera-flutua 6s ease-in-out infinite alternate;
+}
+
+.rolagem .camera-mao__imagens img.ativa {
+  animation: camera-respira 7s ease-in-out infinite alternate;
+}
+
+@keyframes camera-flutua {
+  from {
+    translate: 0 -5px;
+  }
+
+  to {
+    translate: 0 5px;
+  }
+}
+
+@keyframes camera-respira {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.035;
+  }
+}
+
+/* =========================================================
+   Topo mais limpo: menos elementos de câmera, cenas em barrinhas
+   ========================================================= */
+.visor__tercos,
+.visor__base,
+.visor__cena {
+  display: none;
+}
+
+.visor__cantos {
+  --t: 26px;
+  --c: rgba(255, 255, 255, 0.5);
+}
+
+/* O quadrinho de foco só aparece quando o mouse está sobre a imagem */
+.visor__foco {
+  transition: opacity 0.35s;
+}
+
+.hero:not(:hover) .visor__foco {
+  opacity: 0;
+}
+
+/* Cenas: só barrinhas finas (clicáveis), o nome da cena atual e a pausa */
+.hero__rodape {
+  gap: 16px;
+}
+
+.cenas {
+  align-items: center;
+  gap: 6px;
+  overflow: visible;
+}
+
+.cena-botao {
+  width: 44px;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cena-botao:hover,
+.cena-botao.ativa {
+  background: none;
+  box-shadow: none;
+}
+
+.cena-botao__barra {
+  top: 50%;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.25s;
+}
+
+.cena-botao:hover .cena-botao__barra {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.cena-botao:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.cenas__pausa {
+  width: 32px;
+  min-height: 32px;
+  margin-left: 4px;
+  background: none;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cenas__pausa:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cenas__pausa .ico {
+  width: 16px;
+  height: 16px;
+}
+
+.cenas__nome {
+  color: rgba(255, 255, 255, 0.85);
+  font: 700 0.92rem/1 var(--fonte-texto);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  /* Tablet e celular: só REC e o tempo no visor */
+  .visor__dir,
+  .visor__foco {
+    display: none;
+  }
+
+  /* A faixa de serviços embaixo do topo sai (o topo já lista os serviços) */
+  .faixa-moldura {
+    display: none;
+  }
+
+  /* Sem o quadrinho de foco, tocar na imagem não desfoca a cena */
+  .hero.focando .hero__cena.ativa {
+    filter: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .cena-botao {
+    width: 30px;
+  }
+
+  .hero__rodape {
+    gap: 12px;
+  }
+
+  /* No celular: sem o sobretítulo (o logo já diz) e sem o nome da cena (ficaria sob o WhatsApp) */
+  .hero__sobre,
+  .cenas__nome {
+    display: none;
+  }
+
+  .visor__cantos {
+    --t: 20px;
   }
 }

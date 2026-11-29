@@ -1,5 +1,5 @@
 /* =========================================================
-   WS Films · base da página: WhatsApp, menu e orçamento
+   WSS Filmes · base da página: WhatsApp, menu e orçamento
    ========================================================= */
 (() => {
   'use strict';
@@ -28,16 +28,13 @@
 
   /* ---------- Cabeçalho ao rolar ---------- */
   const topo = document.querySelector('.topo');
-  const voltarTopo = document.querySelector('.topo-voltar');
-  let sobreOrcamento = false;
-  const aoRolar = () => {
-    topo.classList.toggle('rolado', window.scrollY > 12);
-    // O botão de voltar ao topo aparece depois do topo da página
-    // (e some no orçamento, para não cobrir o botão de enviar).
-    if (voltarTopo) voltarTopo.classList.toggle('visivel', window.scrollY > window.innerHeight * 0.75 && !sobreOrcamento);
-  };
+  const aoRolar = () => topo.classList.toggle('rolado', window.scrollY > 12);
   aoRolar();
   window.addEventListener('scroll', aoRolar, { passive: true });
+
+  // O botão de voltar ao topo fica sempre na tela.
+  const voltarTopo = document.querySelector('.topo-voltar');
+  if (voltarTopo) voltarTopo.classList.add('visivel');
 
   /* ---------- Menu do celular ---------- */
   const botaoMenu = document.querySelector('.menu-botao');
@@ -213,36 +210,13 @@
     );
   }
 
-  // O botão some no topo (que já tem o botão de orçamento) e no formulário de
-  // orçamento (para não cobrir o botão de enviar). O balão aparece na primeira vez que ele surge.
+  // O botão do WhatsApp fica sempre na tela. O balão aparece uma vez, logo depois que a página abre.
   const botaoFlutuante = document.querySelector('.wa-flutuante');
   if (botaoFlutuante) {
-    let balaoMostrado = false;
-    const mostrarBalao = () => {
-      if (balaoMostrado) return;
-      balaoMostrado = true;
-      setTimeout(() => {
-        botaoFlutuante.classList.add('mostrar');
-        setTimeout(() => botaoFlutuante.classList.remove('mostrar'), 5000);
-      }, 900);
-    };
-    const areas = ['inicio', 'orcamento'].map((id) => document.getElementById(id)).filter(Boolean);
-    if ('IntersectionObserver' in window && areas.length) {
-      const visiveis = new Set();
-      const observadorAreas = new IntersectionObserver(
-        (entradas) => {
-          entradas.forEach((e) => (e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target)));
-          const esconder = visiveis.size > 0;
-          botaoFlutuante.classList.toggle('escondido', esconder);
-          sobreOrcamento = [...visiveis].some((area) => area.id === 'orcamento');
-          aoRolar();
-          if (!esconder) mostrarBalao();
-        },
-        { rootMargin: '-45% 0px -45% 0px' }
-      );
-      areas.forEach((area) => observadorAreas.observe(area));
-    } else {
-      mostrarBalao();
-    }
+    botaoFlutuante.classList.remove('escondido');
+    setTimeout(() => {
+      botaoFlutuante.classList.add('mostrar');
+      setTimeout(() => botaoFlutuante.classList.remove('mostrar'), 5000);
+    }, 2500);
   }
 })();
